@@ -35,7 +35,8 @@ build() {
 
 check() {
   cd ${pkgname}-${pkgver}
-  mvn verify
+  # -Dspotless.<goal>.skip --> Spotless maven plugin is unneeded for a PKGBUILD, causes problems on JDK > 11
+  mvn verify -Dspotless.apply.skip -Dspotless.check.skip
 }
 
 package() {
